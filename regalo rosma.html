@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>5 meses con Rosmari 💖</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;700&display=swap');
+
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+
+  body, html {
+    height: 100%;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #ffe4e1, #ffd6d6);
+    overflow-x: hidden;
+    color: #4b2e39;
+  }
+
+  #loading-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #f8d7da;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: #a8325f;
+    z-index: 9999;
+  }
+  #loading-screen span {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    color: #7a1f45;
+    animation: blink 1.2s infinite;
+  }
+  @keyframes blink {
+    0%, 100% {opacity:1;}
+    50% {opacity:0;}
+  }
+
+  #main-content {
+    display: none;
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+  }
+
+  header {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    color: #8b3a50;
+    position: relative;
+  }
+
+  /* Imagen koalas abrazados principal */
+  .koala-rosa {
+    margin: 0 auto 20px;
+    width: 220px;
+    position: relative;
+  }
+  .koala-rosa img {
+    width: 100%;
+    user-select: none;
+  }
+
+  #contador {
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 40px;
+    color: #7a2b47;
+    letter-spacing: 1px;
+  }
+
+  #love-letter {
+    background: #fff0f5cc;
+    border-radius: 15px;
+    padding: 25px 35px;
+    box-shadow: 0 0 15px rgba(179, 54, 83, 0.5);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    font-style: italic;
+    color: #5a2d3c;
+    max-height: 320px;
+    overflow-y: auto;
+    text-align: left;
+    white-space: pre-line;
+    margin-bottom: 40px;
+  }
+  #love-letter::-webkit-scrollbar {
+    width: 8px;
+  }
+  #love-letter::-webkit-scrollbar-thumb {
+    background: #c96d87;
+    border-radius: 10px;
+  }
+  #love-letter::-webkit-scrollbar-track {
+    background: #ffe8ef;
+  }
+
+  /* Mariposas flotantes */
+  .mariposa {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    pointer-events: none;
+    animation: floaty 6s ease-in-out infinite;
+    opacity: 0.8;
+    filter: drop-shadow(0 0 2px #ba80a2);
+  }
+  .mariposa:nth-child(1) {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+  .mariposa:nth-child(2) {
+    top: 40%;
+    left: 85%;
+    animation-delay: 2s;
+  }
+  .mariposa:nth-child(3) {
+    top: 75%;
+    left: 15%;
+    animation-delay: 4s;
+  }
+  @keyframes floaty {
+    0%, 100% {transform: translateY(0);}
+    50% {transform: translateY(-15px) rotate(10deg);}
+  }
+
+  /* Corazones animados */
+  .corazon {
+    position: fixed;
+    bottom: -60px;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    animation: subir 7s linear infinite;
+    opacity: 0.9;
+    user-select: none;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* Koalas lluvia (imágenes) */
+  .koala-rain, .peluche-rain, .corazon-rain {
+    position: fixed;
+    bottom: -60px;
+    width: 45px;
+    height: 45px;
+    animation: caer 7s linear infinite;
+    opacity: 0.9;
+    z-index: 100;
+    user-select: none;
+    pointer-events: none;
+  }
+  .peluche-rain, .corazon-rain {
+    width: 40px;
+    height: 40px;
+  }
+
+  @keyframes subir {
+    0% {bottom: -60px; opacity: 0;}
+    10% {opacity: 0.9;}
+    100% {bottom: 110vh; opacity: 0;}
+  }
+
+  @keyframes caer {
+    0% {bottom: -60px; opacity: 0;}
+    10% {opacity: 0.9;}
+    100% {bottom: 110vh; opacity: 0;}
+  }
+
+  #gift-button {
+    background: #bb4e68;
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.3rem;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #bb4e68aa;
+    transition: background-color 0.3s ease;
+    margin-bottom: 60px;
+    user-select: none;
+  }
+  #gift-button:hover {
+    background: #d35473;
+  }
+
+  #final-message {
+    display: none;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: #b33a57;
+    margin-top: 20px;
+  }
+
+</style>
+</head>
+<body>
+
+<div id="loading-screen" role="alert" aria-live="assertive">
+  Abriendo tu regalo...<br/>
+  <span>🎁💖🎀</span>
+</div>
+
+<div id="main-content" aria-live="polite" tabindex="0">
+
+  <header>
+    💕 Feliz 5 meses Rosmari 💕
+  </header>
+
+ <div class="koala-rosa" aria-hidden="true">
+    <!-- Imagen principal: koalas abrazados -->
+    <img src="5e91ec69-cc55-477b-8ec6-f8d1450583e7.png" alt="Te amo infinitamente mi princesa" />
+  </div>
+
+  <div id="contador" aria-label="Tiempo que llevamos juntos">
+    Cargando contador...
+  </div>
+
+  <div id="love-letter" role="article" aria-label="Carta de amor a Rosmari" tabindex="0"></div>
+
+  <button id="gift-button" aria-label="Mostrar regalo sorpresa para Rosmari">Haz clic para recibir tu regalo 🎁</button>
+
+  <div id="final-message" role="alert" aria-live="assertive">
+    Te amo Rosma, ¡Feliz 5 meses juntos! 💖🐨🌹
+  </div>
+
+</div>
+
+
+<!-- Audio música -->
+<audio id="music" autoplay loop>
+  <source src="https://cdn.jsdelivr.net/gh/your-username/your-repo/secreto-anuel-karol-g.mp3" type="audio/mpeg" />
+</audio>
+
+<script>
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loading-screen').style.display = 'none';
+      document.getElementById('main-content').style.display = 'block';
+      startCounter();
+      startTyping();
+      musicSetup();
+    }, 3000);
+  });
+
+  function startCounter() {
+    const contador = document.getElementById('contador');
+    const startDate = new Date(2025, 2, 9);
+    function update() {
+      const now = new Date();
+      let diff = now - startDate;
+      if(diff < 0) diff = 0;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+      contador.textContent = `Llevamos juntos ${days} días, ${hours} horas, ${minutes} minutos y ${seconds} segundos ❤️`;
+    }
+    update();
+    setInterval(update, 1000);
+  }
+
+  const letterText = [
+    "Hola Rosma, ¿qué tal? 5 meses ya... Tanto hemos aguantado, ¿no?",
+    "Y todo lo que nos falta, siento que a pesar de no coincidir muchas veces, lo nuestro es tan fuerte y tan puro, tenemos esa conexión que ni la distancia puede cortar o debilitar.",
+    "Siento un amor tan incondicional y tan grande hacia ti que es difícil de explicar.",
+    "Duele el hecho de no poder verte de frente, de no poder abrazarte, besarte, hacerte cariño, hacer cosas juntos...",
+    "Pero a pesar de eso, hemos construido algo muy hermoso juntos, y sé que muy pronto podremos vernos y hacer tantas cosas que por ahora son solo pensamientos y planes a futuro.",
+    "Eres la mujer que siempre soñé, y sé que Dios nos puso la distancia como prueba de que lo nuestro es y será muy fuerte, porque sé que después de esto, vendrán cosas muy lindas para nosotros.",
+    "Pienso todo el tiempo en ti, me gusta mucho verte así sea en fotos, para mí eres la mujer más preciosa que existen en este mundo, mi princesita, mi niña hermosa, nadie me hace sentir tantas cosas hermosas como tú me haces sentir y hoy con esta carta digital solo quiero expresar como tantas veces mi amor incondicional hacia ti, porque en 5 meses me has hecho sentir muy feliz y espero que dentro de poco podamos disfrutar de nuestros días, juntos, unidos, te amo Rosma, ¡Feliz 5 meses juntos!"
+  ];
+
+  function startTyping() {
+    const container = document.getElementById('love-letter');
+    container.textContent = '';
+    let paragraphIndex = 0;
+    let charIndex = 0;
+
+    function typeChar() {
+      if(paragraphIndex >= letterText.length) return;
+      let currentParagraph = letterText[paragraphIndex];
+      container.textContent += currentParagraph.charAt(charIndex);
+      charIndex++;
+      if(charIndex === currentParagraph.length) {
+        container.textContent += "\n\n";
+        paragraphIndex++;
+        charIndex = 0;
+        setTimeout(typeChar, 900);
+      } else {
+        setTimeout(typeChar, 55);
+      }
+    }
+    typeChar();
+  }
+
+  function musicSetup() {
+    const music = document.getElementById('music');
+    music.volume = 0.15;
+    music.play().catch(() => {});
+  }
+
+  const giftBtn = document.getElementById('gift-button');
+  const finalMsg = document.getElementById('final-message');
+
+  giftBtn.addEventListener('click', () => {
+    finalMsg.style.display = 'block';
+    giftBtn.style.display = 'none';
+    startRain();
+  });
+
+  function startRain() {
+    // Imágenes locales que subiste
+    const pelucheImg = "5e91ec69-cc55-477b-8ec6-f8d1450583e7.png"; // osito peluche con corazón
+    const corazonImg = "369d94fb-3d10-49af-addd-2453b9ac3022.png"; // corazón rojo peludo
+
+    function createImage(cls, src, alt) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.classList.add(cls);
+      img.style.left = Math.random() * 100 + 'vw';
+      img.style.animationDuration = (5 + Math.random() * 3) + 's';
+      img.alt = alt;
+      document.body.appendChild(img);
+      setTimeout(() => img.remove(), 8000);
+    }
+
+    const interval = setInterval(() => {
+      if(finalMsg.style.display === 'none') {
+        clearInterval(interval);
+        return;
+      }
+      // Alternar peluche y corazón
+      if(Math.random() < 0.5) createImage('peluche-rain', pelucheImg, 'Peluche de osito con corazón');
+      else createImage('corazon-rain', corazonImg, 'Corazón rojo peludo');
+    }, 350);
+  }
+</script>
+</body>
+</html>
+
